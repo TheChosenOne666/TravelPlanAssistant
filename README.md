@@ -6,7 +6,7 @@
 
 **一、**
 
-- 推荐选用jdk17或jdk21，我们用jdk21，springboot版本3.5.6，勾选spring web、lombok，其他依赖后面自己手动引入。
+- 推荐选用jdk17或jdk21，springboot版本3.5.6，勾选spring web、lombok，其他依赖后面自己手动引入。
 
 
 - 首先启动项目看看能不能启动。
