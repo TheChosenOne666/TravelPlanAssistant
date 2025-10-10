@@ -1,0 +1,1027 @@
+/* 治愈风格设计系统 */
+:root {
+  /* 治愈系主色调 - 温暖粉色系 */
+  --healing-50: #fef7f7;
+  --healing-100: #fdeaea;
+  --healing-200: #fbd5d5;
+  --healing-300: #f8b4b4;
+  --healing-400: #f38b8b;
+  --healing-500: #ed6b6b;
+  --healing-600: #e53e3e;
+  --healing-700: #c53030;
+  --healing-800: #9c2626;
+  --healing-900: #7c1d1d;
+  
+  /* 治愈系辅助色 - 温柔紫色系 */
+  --gentle-50: #faf5ff;
+  --gentle-100: #f3e8ff;
+  --gentle-200: #e9d5ff;
+  --gentle-300: #d8b4fe;
+  --gentle-400: #c084fc;
+  --gentle-500: #a855f7;
+  --gentle-600: #9333ea;
+  --gentle-700: #7c3aed;
+  --gentle-800: #6b21a8;
+  --gentle-900: #581c87;
+  
+  /* 治愈系成功色 - 清新绿色系 */
+  --fresh-50: #f0fdf4;
+  --fresh-100: #dcfce7;
+  --fresh-200: #bbf7d0;
+  --fresh-300: #86efac;
+  --fresh-400: #4ade80;
+  --fresh-500: #22c55e;
+  --fresh-600: #16a34a;
+  --fresh-700: #15803d;
+  --fresh-800: #166534;
+  --fresh-900: #14532d;
+  
+  /* 治愈系温暖色 - 柔和橙色系 */
+  --warm-50: #fff7ed;
+  --warm-100: #ffedd5;
+  --warm-200: #fed7aa;
+  --warm-300: #fdba74;
+  --warm-400: #fb923c;
+  --warm-500: #f97316;
+  --warm-600: #ea580c;
+  --warm-700: #c2410c;
+  --warm-800: #9a3412;
+  --warm-900: #7c2d12;
+  
+  /* 治愈系中性色 - 柔和灰色系 */
+  --soft-50: #fafafa;
+  --soft-100: #f4f4f5;
+  --soft-200: #e4e4e7;
+  --soft-300: #d4d4d8;
+  --soft-400: #a1a1aa;
+  --soft-500: #71717a;
+  --soft-600: #52525b;
+  --soft-700: #3f3f46;
+  --soft-800: #27272a;
+  --soft-900: #18181b;
+  
+  /* 语义化颜色 */
+  --bg-primary: #ffffff;
+  --bg-secondary: #fefefe;
+  --bg-tertiary: #fafafa;
+  --text-primary: #2d2d2d;
+  --text-secondary: #6b7280;
+  --text-tertiary: #9ca3af;
+  --border-light: #f3f4f6;
+  --border-medium: #e5e7eb;
+  
+  /* 柔和阴影系统 */
+  --shadow-soft: 0 1px 3px 0 rgb(0 0 0 / 0.05), 0 1px 2px -1px rgb(0 0 0 / 0.05);
+  --shadow-gentle: 0 4px 6px -1px rgb(0 0 0 / 0.07), 0 2px 4px -2px rgb(0 0 0 / 0.07);
+  --shadow-warm: 0 10px 15px -3px rgb(0 0 0 / 0.08), 0 4px 6px -4px rgb(0 0 0 / 0.08);
+  --shadow-healing: 0 20px 25px -5px rgb(0 0 0 / 0.08), 0 8px 10px -6px rgb(0 0 0 / 0.08);
+  --shadow-dream: 0 25px 50px -12px rgb(0 0 0 / 0.12);
+  
+  /* 圆润圆角系统 */
+  --radius-soft: 0.5rem;
+  --radius-gentle: 0.75rem;
+  --radius-warm: 1rem;
+  --radius-healing: 1.5rem;
+  --radius-dream: 2rem;
+  --radius-full: 9999px;
+  
+  /* 舒适间距系统 */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-20: 5rem;
+  --space-24: 6rem;
+  
+  /* 治愈系字体 */
+  --font-healing: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', sans-serif;
+  --font-gentle: 'JetBrains Mono', 'Fira Code', 'Consolas', monospace;
+  
+  /* 柔和动画 */
+  --transition-gentle: 300ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-healing: 500ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-dream: 700ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* 重置和基础样式 */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: var(--font-healing);
+  background: linear-gradient(135deg, 
+    var(--healing-50) 0%, 
+    var(--gentle-50) 50%,
+    var(--fresh-50) 100%
+  );
+  color: var(--text-primary);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* 应用容器 */
+.app-container {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(135deg, 
+    var(--healing-50) 0%, 
+    var(--gentle-50) 50%,
+    var(--fresh-50) 100%
+  );
+}
+
+/* 治愈系导航栏 */
+.app-header {
+  background: linear-gradient(135deg, 
+    rgba(237, 107, 107, 0.9) 0%, 
+    rgba(168, 85, 247, 0.9) 100%
+  );
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: var(--shadow-gentle);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  padding: var(--space-4) var(--space-6);
+}
+
+.app-header-content {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-6);
+}
+
+.app-header h1 {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: white;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.app-header nav {
+  display: flex;
+  gap: var(--space-2);
+}
+
+.app-header a {
+  color: rgba(255, 255, 255, 0.9);
+  text-decoration: none;
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-gentle);
+  font-weight: 500;
+  transition: all var(--transition-gentle);
+  position: relative;
+  overflow: hidden;
+}
+
+.app-header a::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.15), transparent);
+  transition: left var(--transition-healing);
+}
+
+.app-header a:hover::before {
+  left: 100%;
+}
+
+.app-header a:hover {
+  background: rgba(255, 255, 255, 0.15);
+  color: white;
+  transform: translateY(-1px);
+}
+
+.app-header a:active {
+  transform: translateY(0) scale(0.98);
+  transition: all 0.1s ease;
+}
+
+.app-header a.router-link-active {
+  background: rgba(255, 255, 255, 0.2);
+  color: white;
+  box-shadow: var(--shadow-soft);
+}
+
+/* 主内容区域 */
+.app-main {
+  flex: 1;
+  padding: var(--space-6);
+  max-width: 1200px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+/* 治愈系页面标题 */
+.page-title {
+  font-size: 2rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: var(--space-6);
+  position: relative;
+  animation: titleGentleIn 1s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.page-title::after {
+  content: '';
+  position: absolute;
+  bottom: -var(--space-2);
+  left: 0;
+  width: 60px;
+  height: 3px;
+  background: linear-gradient(135deg, var(--healing-400), var(--gentle-400));
+  border-radius: var(--radius-full);
+}
+
+@keyframes titleGentleIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* 治愈系聊天容器 */
+.chat-container {
+  height: calc(100vh - 200px);
+  max-width: 1000px;
+  margin: 0 auto;
+  background: var(--bg-primary);
+  border-radius: var(--radius-dream);
+  box-shadow: var(--shadow-healing);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--border-light);
+  animation: chatGentleIn 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@keyframes chatGentleIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.chat-history {
+  flex: 1;
+  overflow-y: auto;
+  padding: var(--space-6);
+  background: linear-gradient(180deg, var(--bg-secondary) 0%, var(--bg-primary) 100%);
+  scroll-behavior: smooth;
+}
+
+.chat-history::-webkit-scrollbar {
+  width: 6px;
+}
+
+.chat-history::-webkit-scrollbar-track {
+  background: var(--bg-secondary);
+}
+
+.chat-history::-webkit-scrollbar-thumb {
+  background: var(--border-medium);
+  border-radius: var(--radius-full);
+}
+
+.chat-history::-webkit-scrollbar-thumb:hover {
+  background: var(--soft-400);
+}
+
+/* 治愈系消息包装器 */
+.message-wrapper {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  margin-bottom: var(--space-6);
+  max-width: 85%;
+  animation: messageGentleIn 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.message-wrapper.user {
+  align-self: flex-end;
+  flex-direction: row-reverse;
+}
+
+.message-wrapper.ai {
+  align-self: flex-start;
+}
+
+@keyframes messageGentleIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* 治愈系头像 */
+.avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-full);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  font-size: 0.875rem;
+  color: white;
+  flex-shrink: 0;
+  box-shadow: var(--shadow-gentle);
+  position: relative;
+  overflow: hidden;
+}
+
+.avatar::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.2), transparent);
+  border-radius: var(--radius-full);
+}
+
+.avatar.user {
+  background: linear-gradient(135deg, var(--healing-400), var(--healing-600));
+}
+
+.avatar.ai {
+  background: linear-gradient(135deg, var(--gentle-400), var(--gentle-600));
+}
+
+/* 治愈系消息气泡 */
+.bubble {
+  padding: var(--space-4) var(--space-5);
+  border-radius: var(--radius-healing);
+  box-shadow: var(--shadow-gentle);
+  white-space: pre-wrap;
+  word-wrap: break-word;
+  line-height: 1.6;
+  position: relative;
+  max-width: 100%;
+  font-size: 0.95rem;
+  animation: bubbleGentleIn 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@keyframes bubbleGentleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.bubble.user {
+  background: linear-gradient(135deg, var(--healing-100), var(--healing-200));
+  color: var(--healing-800);
+  border-bottom-right-radius: var(--radius-soft);
+}
+
+.bubble.user::before {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  right: -8px;
+  width: 0;
+  height: 0;
+  border-left: 8px solid var(--healing-200);
+  border-top: 8px solid transparent;
+  border-bottom: 8px solid transparent;
+}
+
+.bubble.ai {
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  border: 1px solid var(--border-light);
+  border-bottom-left-radius: var(--radius-soft);
+}
+
+.bubble.ai::before {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: -8px;
+  width: 0;
+  height: 0;
+  border-right: 8px solid var(--bg-primary);
+  border-top: 8px solid transparent;
+  border-bottom: 8px solid transparent;
+}
+
+/* 治愈系聊天输入 */
+.chat-input {
+  padding: var(--space-6);
+  background: var(--bg-primary);
+  border-top: 1px solid var(--border-light);
+  display: flex;
+  gap: var(--space-4);
+  align-items: flex-end;
+}
+
+.chat-input textarea {
+  flex: 1;
+  resize: none;
+  padding: var(--space-4);
+  border: 2px solid var(--border-light);
+  border-radius: var(--radius-healing);
+  min-height: 48px;
+  max-height: 120px;
+  font-family: var(--font-healing);
+  font-size: 0.95rem;
+  line-height: 1.5;
+  transition: all var(--transition-gentle);
+  background: var(--bg-secondary);
+}
+
+.chat-input textarea:focus {
+  outline: none;
+  border-color: var(--healing-400);
+  background: var(--bg-primary);
+  box-shadow: 0 0 0 3px rgba(237, 107, 107, 0.1);
+}
+
+.chat-input textarea::placeholder {
+  color: var(--text-tertiary);
+}
+
+.chat-input button {
+  padding: var(--space-4) var(--space-6);
+  background: linear-gradient(135deg, var(--healing-400), var(--healing-500));
+  color: white;
+  border: none;
+  border-radius: var(--radius-healing);
+  font-weight: 500;
+  cursor: pointer;
+  transition: all var(--transition-gentle);
+  min-width: 100px;
+  position: relative;
+  overflow: hidden;
+}
+
+.chat-input button::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  transition: left var(--transition-healing);
+}
+
+.chat-input button:hover::before {
+  left: 100%;
+}
+
+.chat-input button:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-warm);
+}
+
+.chat-input button:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.chat-input button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* 治愈系主页样式 */
+.hero {
+  position: relative;
+  min-height: 60vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  margin-bottom: var(--space-12);
+  border-radius: var(--radius-dream);
+  overflow: hidden;
+  animation: heroGentleIn 1.2s cubic-bezier(0.4, 0, 0.2, 1);
+  cursor: pointer;
+  transition: all var(--transition-healing);
+}
+
+.hero:hover {
+  transform: scale(1.01);
+  box-shadow: var(--shadow-healing);
+}
+
+.hero:hover::before {
+  filter: brightness(0.95) saturate(1.2);
+}
+
+@keyframes heroGentleIn {
+  from {
+    opacity: 0;
+    transform: translateY(30px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, 
+    rgba(237, 107, 107, 0.8) 0%, 
+    rgba(168, 85, 247, 0.8) 50%,
+    rgba(34, 197, 94, 0.8) 100%
+  ),
+  url('https://images.unsplash.com/photo-1506905925346-21bda4d32df4?q=80&w=2070&auto=format&fit=crop') center/cover no-repeat;
+  filter: brightness(0.9) saturate(1.1);
+}
+
+.hero-content {
+  position: relative;
+  z-index: 1;
+  padding: var(--space-12);
+  max-width: 800px;
+}
+
+.hero h2 {
+  font-size: 3rem;
+  font-weight: 700;
+  color: white;
+  margin-bottom: var(--space-4);
+  text-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  line-height: 1.1;
+  transition: all var(--transition-healing);
+}
+
+.hero:hover h2 {
+  transform: translateY(-2px);
+  text-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
+}
+
+.hero p {
+  font-size: 1.2rem;
+  color: rgba(255, 255, 255, 0.95);
+  margin-bottom: var(--space-8);
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  line-height: 1.6;
+  transition: all var(--transition-healing);
+}
+
+.hero:hover p {
+  transform: translateY(-1px);
+  color: rgba(255, 255, 255, 1);
+  text-shadow: 0 3px 6px rgba(0, 0, 0, 0.2);
+}
+
+/* 治愈系应用卡片 */
+.apps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+  gap: var(--space-8);
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.apps .card:nth-child(1) {
+  animation: cardGentleIn 0.8s cubic-bezier(0.4, 0, 0.2, 1) 0.2s both;
+}
+
+.apps .card:nth-child(2) {
+  animation: cardGentleIn 0.8s cubic-bezier(0.4, 0, 0.2, 1) 0.4s both;
+}
+
+@keyframes cardGentleIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.card {
+  background: var(--bg-primary);
+  border-radius: var(--radius-dream);
+  padding: var(--space-8);
+  box-shadow: var(--shadow-warm);
+  border: 1px solid var(--border-light);
+  transition: all var(--transition-healing);
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.card::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(135deg, 
+    rgba(237, 107, 107, 0.02) 0%, 
+    rgba(168, 85, 247, 0.02) 100%
+  );
+  opacity: 0;
+  transition: opacity var(--transition-healing);
+  pointer-events: none;
+}
+
+.card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(135deg, var(--healing-400), var(--gentle-400));
+}
+
+.card:hover {
+  transform: translateY(-8px) scale(1.02);
+  box-shadow: var(--shadow-healing);
+  transition: all var(--transition-healing);
+}
+
+.card:hover::after {
+  opacity: 1;
+}
+
+.card:hover::before {
+  height: 6px;
+  background: linear-gradient(135deg, var(--healing-300), var(--gentle-300));
+}
+
+.card:hover h3 {
+  color: var(--healing-600);
+  transform: translateX(4px);
+}
+
+.card:hover h3::before {
+  width: 12px;
+  height: 12px;
+  background: linear-gradient(135deg, var(--healing-500), var(--gentle-500));
+  animation: pulseDot 1.5s ease-in-out infinite;
+}
+
+.card:hover p {
+  color: var(--text-primary);
+  transform: translateX(2px);
+}
+
+.card:hover a {
+  transform: translateY(-2px) scale(1.05);
+  box-shadow: var(--shadow-warm);
+}
+
+@keyframes pulseDot {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.2);
+  }
+}
+
+.card h3 {
+  font-size: 1.4rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: var(--space-4);
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  transition: all var(--transition-gentle);
+}
+
+.card h3::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: var(--radius-full);
+  background: linear-gradient(135deg, var(--healing-400), var(--gentle-400));
+  transition: all var(--transition-healing);
+}
+
+.card p {
+  color: var(--text-secondary);
+  line-height: 1.7;
+  margin-bottom: var(--space-6);
+  font-size: 1rem;
+  transition: all var(--transition-gentle);
+}
+
+.card a {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-4) var(--space-6);
+  background: linear-gradient(135deg, var(--fresh-400), var(--fresh-500));
+  color: white;
+  text-decoration: none;
+  border-radius: var(--radius-healing);
+  font-weight: 500;
+  transition: all var(--transition-gentle);
+  position: relative;
+  overflow: hidden;
+}
+
+.card a::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  transition: left var(--transition-healing);
+}
+
+.card a:hover::before {
+  left: 100%;
+}
+
+.card a:hover {
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-gentle);
+}
+
+.card a:active {
+  transform: translateY(0) scale(0.98);
+  transition: all 0.1s ease;
+}
+
+.card a::after {
+  content: '→';
+  transition: all var(--transition-gentle);
+  display: inline-block;
+}
+
+.card a:hover::after {
+  transform: translateX(4px) scale(1.1);
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.card a:hover {
+  background: linear-gradient(135deg, var(--fresh-500), var(--fresh-600));
+  transform: translateY(-2px) scale(1.05);
+  box-shadow: var(--shadow-warm);
+}
+
+/* 页面切换动画 */
+.page-enter-active,
+.page-leave-active {
+  transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.page-enter-from {
+  opacity: 0;
+  transform: translateX(20px) scale(0.98);
+}
+
+.page-leave-to {
+  opacity: 0;
+  transform: translateX(-20px) scale(0.98);
+}
+
+/* 治愈系加载覆盖层 */
+.loading-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(135deg, 
+    rgba(237, 107, 107, 0.95) 0%, 
+    rgba(168, 85, 247, 0.95) 100%
+  );
+  backdrop-filter: blur(15px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  animation: fadeGentleIn 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@keyframes fadeGentleIn {
+  from {
+    opacity: 0;
+    backdrop-filter: blur(0px);
+  }
+  to {
+    opacity: 1;
+    backdrop-filter: blur(15px);
+  }
+}
+
+/* 治愈系加载动画 */
+.loading-spinner {
+  position: relative;
+  width: 60px;
+  height: 60px;
+  margin-bottom: var(--space-6);
+}
+
+.spinner-ring {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border: 3px solid transparent;
+  border-radius: 50%;
+  animation: spinGentle 1.5s linear infinite;
+}
+
+.spinner-ring:nth-child(1) {
+  border-top-color: rgba(255, 255, 255, 0.8);
+  animation-delay: 0s;
+}
+
+.spinner-ring:nth-child(2) {
+  border-right-color: rgba(255, 255, 255, 0.6);
+  animation-delay: 0.3s;
+}
+
+.spinner-ring:nth-child(3) {
+  border-bottom-color: rgba(255, 255, 255, 0.4);
+  animation-delay: 0.6s;
+}
+
+.spinner-ring:nth-child(4) {
+  border-left-color: rgba(255, 255, 255, 0.2);
+  animation-delay: 0.9s;
+}
+
+@keyframes spinGentle {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.loading-text {
+  color: white;
+  font-size: 1rem;
+  font-weight: 500;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+  animation: pulseGentle 2s ease-in-out infinite;
+}
+
+@keyframes pulseGentle {
+  0%, 100% {
+    opacity: 0.8;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+  .app-header {
+    padding: var(--space-4);
+  }
+  
+  .app-header-content {
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+  
+  .app-header nav {
+    width: 100%;
+    justify-content: center;
+  }
+  
+  .app-main {
+    padding: var(--space-4);
+  }
+  
+  .chat-container {
+    height: calc(100vh - 180px);
+    border-radius: var(--radius-healing);
+  }
+  
+  .hero h2 {
+    font-size: 2.2rem;
+  }
+  
+  .hero p {
+    font-size: 1.1rem;
+  }
+  
+  .apps {
+    grid-template-columns: 1fr;
+    gap: var(--space-6);
+  }
+  
+  .message-wrapper {
+    max-width: 95%;
+  }
+  
+  .avatar {
+    width: 36px;
+    height: 36px;
+    font-size: 0.8rem;
+  }
+  
+  .bubble {
+    padding: var(--space-3) var(--space-4);
+    font-size: 0.9rem;
+  }
+  
+  .chat-input {
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+  
+  .chat-input button {
+    width: 100%;
+  }
+  
+  .loading-spinner {
+    width: 50px;
+    height: 50px;
+  }
+  
+  .loading-text {
+    font-size: 0.9rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .app-header h1 {
+    font-size: 1.25rem;
+  }
+  
+  .hero h2 {
+    font-size: 1.8rem;
+  }
+  
+  .card {
+    padding: var(--space-6);
+  }
+  
+  .hero-content {
+    padding: var(--space-8);
+  }
+}
+
+/* 滚动条美化 */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-secondary);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-medium);
+  border-radius: var(--radius-full);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--soft-400);
+}
