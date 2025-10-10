@@ -2800,3 +2800,258 @@ public class MyLoggerAdvisor implements CallAdvisor, StreamAdvisor {
     - OWL框架：本质就是让AI智能体来增强传统办公的场景，给AI工具调用让AI来数据分析、让AI来检索网页
 
       如何交流协作的协议
+#### **十二、**
+
+#### **AI服务化：**
+
+- **AI应用接口开发**：平时开发的接口大多是同步的，就是等后端处理完再返回，那对于我们目前这个，导致AI响应速度比较慢，那用户要等很久肯定是不行的，所以目前大多都采用SSE技术实现流式输出，提升用户体验
+
+  E流式输出，首先在TravelApp类里添加流式调用方法，代码如下：
+
+```java
+                       public Flux<String> doChatByStream(String message , String chatId){
+                           return chatClient
+                                   .prompt()
+                                   .user(message)
+                                   .advisors(spec -> spec.param(CHAT_MEMORY_CONVERSATION_ID_KEY, chatId)
+                                           .param(CHAT_MEMORY_RETRIEVE_SIZE_KEY, 10))
+                                   .stream()
+                                   .content();
+                       }
+
+```
+
+- 然后我们来编写接口，在controller包下新建一个AiController类，实现接口代码如下：
+
+  ```java
+  @RestController
+  @RequestMapping("/ai")
+  public class AiController {
+      @Resource
+      private TravelApp travelApp;
+
+      @Resource
+      private ToolCallback[] allTools;
+
+      @Resource
+      private ChatModel dashscopeChatModel;
+      
+      //创建同步接口
+      @GetMapping("/travel_app/chat/sync")
+      public String doChatWithTravelAppSync(String message , String chatId){
+          return travelApp.doChat(message,chatId);
+      }
+      
+      //使用SSEEmiter创建异步接口，通过send方法持续向SseEmitter发送消息（类似IO操作）
+      @GetMapping("/travel_app/chat/sse/emitter")
+      public SseEmitter doChatWithTravelAppSseEmitter(String message , String chatId){ 
+          //创建一个超时时间较长的SseEmitter，3分钟超时
+          SseEmitter emitter = new SseEmitter(180000L);
+          //获取Flux数据流并直接订阅
+          travelApp.doChatByStream(message,chatId)
+                  .subscribe(
+                          //处理每条消息
+                          chunk ->{
+                              try {
+                                  emitter.send(chunk);
+                              } catch (IOException e) {
+                                  emitter.completeWithError(e);
+                              }
+                          },
+                          //处理错误
+                          emitter::completeWithError,
+                          //处理完成
+                          emitter::complete
+                  );
+          return emitter;
+      }
+
+  ```
+
+  - 然后可以用Swagger接口文档来测试，或者使用CURL工具来测试（一般来说电脑自带了这个工具），可以打开终端输入以下命令：curl 'http://localhost:8123/api/ai/love_app/chat/sse?message=hello&chatId=1'或者可以在浏览器的F12里面选中网络请求来复杂CURL命令，很方便测试
+
+    ​
+
+    - 首先在BaseAgent类里面添加流式输出方法，代码如下：
+
+  ```java
+  /**
+   * 运行代理并返回结果流(流式输出)
+   * @param userPrompt
+   * @return
+   */
+  public SseEmitter runStream(String userPrompt){
+      //创建SseEmitter，设置较长的超时时间，5分钟超时
+      SseEmitter emitter = new SseEmitter(300000L);
+      //使用线程异步处理，避免阻塞主线程
+      CompletableFuture.runAsync(() -> {
+          try {
+              if (this.state != AgentState.IDLE) {
+                  emitter.send("错误，无法从状态运行代理：" + this.state);
+                  emitter.complete();
+                  return;
+              }
+              if (StrUtil.isBlank(userPrompt)) {
+                  emitter.send("错误，不能使用空提示词运行代理");
+                  emitter.complete();
+                  return;
+              }
+
+              //更改状态
+              state = AgentState.RUNNING;
+              //记录消息上下文
+              messageList.add(new UserMessage(userPrompt));
+              try {
+                  //执行循环
+                  for (int i = 0; i < maxSteps && state != AgentState.FINISHED; i++) {
+                      int stepNumber = i + 1;
+                      currentStep = stepNumber;
+                      log.info("Executing step {}/{}", stepNumber, maxSteps);
+                      //单步执行
+                      String stepResult = step();
+                      String result = "Step " + stepNumber + ": " + stepResult;
+
+                      //解决陷入无限循环问题
+                      // 每一步 step 执行完都要检查是否陷入循环
+                      if (isStuck()) {
+                          handleStuckState();
+                      }
+                      //发送每一步的结果
+                      emitter.send(result);
+                  }
+                  //检查是否超出步骤限制
+                    if (currentStep >= maxSteps) {
+                        state = AgentState.FINISHED;
+                        emitter.send("执行结束，达到最大步骤 (" + maxSteps + ")");
+                       }
+                        //正常完成
+                         emitter.complete();
+                     } catch (Exception e) {
+                             state = AgentState.ERROR;
+                             log.error("执行智能体失败", e);
+                             try {
+                                 emitter.send("执行错误：" + e.getMessage());
+                                 emitter.complete();
+                                } catch (Exception ex) {
+                                       emitter.completeWithError(ex);
+                                      }
+                                   } finally {
+                                   //清理资源
+                                    this.cleanup();
+                                    }
+                               } catch (Exception e) {
+                              	 emitter.completeWithError(e);
+                           }
+                       });
+
+                          //设置超时和完成回调
+                           emitter.onTimeout(() -> {
+                           this.state = AgentState.ERROR;
+                           this.cleanup();
+                           log.warn("SSE connection timed out");
+                           });
+                           emitter.onCompletion(() -> {
+                           if(this.state == AgentState.RUNNING){
+                                this.state = AgentState.FINISHED;
+                               }
+                                this.cleanup();
+                                log.info("SSE connection completed");
+                           });
+                           return emitter;
+                       }
+
+  ```
+
+​                                       
+​                                       
+
+- 接着我们在AiController里编写智能体的接口，代码如下：
+
+  ```java
+  								/**
+                                  * 流式调用Manus超级智能体
+                                  * @param message
+                                  * @return
+                                  */
+                                 @GetMapping("/manus/chat")
+                                 public SseEmitter doChatWithManus(String message){
+                                     DogManus dogManus = new DogManus(allTools,dashscopeChatModel);
+                                     return dogManus.runStream(message);
+                                 }
+  ```
+
+​       然后跟前面一样的方法测试接口
+
+- 那要使前端能调用后端，我们需要在后端配置跨域支持。在dogaiagent包下新建一个config包，再在config包下新建一个CorsConfig类，全局跨域配置代码如下：
+
+  ​
+
+  ```java
+  /**
+   * 全局跨域配置
+   */
+  @Configuration
+  public class CorsConfig implements WebMvcConfigurer {
+
+      @Override
+      public void addCorsMappings(CorsRegistry registry) {
+          // 覆盖所有请求
+          registry.addMapping("/**")
+                  // 允许发送 Cookie
+                  .allowCredentials(true)
+                  // 放行哪些域名（必须用 patterns，否则 * 会和 allowCredentials 冲突）
+                  .allowedOriginPatterns("*")
+                  .allowedMethods("GET", "POST", "PUT", "DELETE", "OPTIONS")
+                  .allowedHeaders("*")
+                  .exposedHeaders("*");
+      }
+  }          
+  ```
+
+
+- **AI生成前端项目**：咱们使用Cursor生成前端代码
+  - 首先在dog-ai-agent下新建一个目录dog-ai-agent-fronted，这样就可以整体提交到GitHub上，然后我们用Cursor打开这个dog-ai-agent-fronted文件夹，然后将准备的以下提示词粘贴给Cursor帮我们生成代码：
+
+```markdown
+
+          你是一位专业的前端开发，请帮我根据下列信息来生成对应的前端项目代码，使用Windows支持的命令来完成任务。
+
+                           ## 需求
+
+                           1）主页：用于切换不同的应用，风格要适合旅游网站的风格，要能够吸引到想要旅游的人的风格
+
+                           2）页面 1：旅游规划助手。页面风格为聊天室，上方是聊天记录（用户信息在右边，AI 信息在左边），下方是输入框，进入页面后自动生成一个聊天室 id，用于区分不同的会话。通过 SSE 的方式调用 doChatWithTravelAppSse 接口，实时显示对话内容。
+
+                           3）页面 2：AI 超级智能体应用。页面风格同页面 1，但是调用 doChatWithManus 接口，也是实时显示对话内容。
+
+                           ## 技术选型
+
+                           1. Vue3 项目
+                           2. Axios 请求库
+
+                           ## 后端接口信息
+
+                           接口地址前缀：http://localhost:8123/api
+
+                           ## SpringBoot 后端接口代码
+                           @RestController
+                           @RequestMapping("/ai")
+                           public class AiController {
+                           @GetMapping(value = "/travel_app/chat/sse", produces = MediaType.TEXT_EVENT_STREAM_VALUE)
+                           public Flux<String> doChatWithTravelAppSse(String message, String chatId) {
+                               return travelApp.doChatByStream(message, chatId);
+                           }
+
+                           @GetMapping("/manus/chat")
+                           public SseEmitter doChatWithManus(String message) {
+                               DogManus dogManus = new DogManus(allTools, dashscopeChatModel);
+                               return dogManus.runStream(message);
+                           	}
+                          }
+```
+
+生成后我们可以按需求让Cursor修改前端。
+
+
+
+- AI服务Serverless部署前后端
