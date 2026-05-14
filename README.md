@@ -2,6 +2,14 @@
 
 这是一个基于 Spring AI 和 LangChain4j 的 AI 旅游规划助手，同时实现了一个通用的 AI Agent 框架（类似 Manus 的能力）。用户可以用自然语言描述旅行需求，AI 会搜索实时信息、抓取网页内容、生成完整的旅行方案。
 
+## 📸 平台预览
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/TheChosenOne666/TravelPlanAssistant/main/docs/platform-overview-1.png" alt="旅游规划助手首页" width="45%" />
+  &nbsp;&nbsp;
+  <img src="https://raw.githubusercontent.com/TheChosenOne666/TravelPlanAssistant/main/docs/platform-overview-2.png" alt="AI Agent 对话界面" width="45%" />
+</p>
+
 ## 做了什么
 
 项目包含两个核心能力和一套自研的 Agent 框架：
